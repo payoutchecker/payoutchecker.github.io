@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One report, automated</title>
+<meta name="robots" content="noindex"><meta name="description" content="A fixed-price service for bookkeeping firms: show one report you make by hand every month and get a small tool that builds it from your exports. Includes a worked example with made-up data.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1715);--ink:light-dark(#14211f,#e9f1ee);--soft:light-dark(#50625e,#a5b8b3);--line:light-dark(#d5dfdc,#2a3d39);--pale:light-dark(#eff7dc,#1a2d28);--bad:light-dark(#b3341f,#ff8f7c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,Arial,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{margin:0 0 6px;font-size:18px}p{margin:0;max-width:66ch}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 10px 5px 0;white-space:nowrap;vertical-align:top}th{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th:last-child,td:last-child{padding-right:0}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.top{background:#00463c;color:#fff}.top h1{font-size:clamp(32px,5vw,54px);max-width:17ch}.top .lead{margin:16px 0 34px;color:#d8e8e3;font-size:17px}
+.ba{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.cap{font-weight:600;margin-bottom:12px}.cap span{font-weight:400;color:#bdd5ce}
+.sheet{background:#fff;color:#14211f;padding:12px 14px;overflow:hidden}.raw{font-size:13px;margin-bottom:12px}.raw b{display:block;margin-bottom:4px;font-size:13px}.raw td,.raw th{padding:3px 10px 3px 0;border-top:1px solid #e3e9e7}.raw th{color:#50625e}.raw mark{background:#ffd9d1;color:inherit}
+.rep{padding:22px 24px}.rep h3{font-size:20px}.rep table{font-size:15px}.rep th{color:#50625e;border-bottom:2px solid #00463c}.rep td{border-bottom:1px solid #d5dfdc;padding-block:9px}.rep .tot td{font-weight:600;border:0;background:#e6f5c8}.rep .tot td:first-child{padding-left:8px}.rep .tot td:last-child{padding-right:8px}
+.tie{margin-top:14px;font-size:14px;color:#50625e}
+.made{margin-top:22px;font-size:14px;color:#bdd5ce}
+.chk article{display:grid;grid-template-columns:110px minmax(0,1.5fr) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}.chk b{font:700 22px/1.3 "Inter Tight",Inter,Arial,sans-serif;color:var(--bad)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:light-dark(#00463c,#e6f5c8);color:light-dark(#fff,#00352d);font-weight:600;text-decoration:none;margin-top:24px}
+.pale{background:var(--pale)}.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:26px}.how p{color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}.two ul{margin:14px 0 0;padding-left:20px}.two li{margin-bottom:8px}
+.end2{background:#00463c;color:#fff}.end2 p{margin-top:14px;color:#d8e8e3}
+@media(max-width:860px){.ba,.how,.two{grid-template-columns:minmax(0,1fr);gap:26px}.chk article{grid-template-columns:1fr}}
+@media(max-width:560px){.rep{padding:16px 12px}.rep table{font-size:12.5px}.rep th,.rep td{padding-right:4px}.rep .o{display:none}.rep .tot td:nth-child(4){padding-right:4px}.rep .tot td:first-child{padding-left:4px}.raw:not(:first-child) th:first-child,.raw:not(:first-child) td:first-child{display:none}.raw td,.raw th{padding-right:6px}}
+@media(max-width:380px){.rep table{font-size:11.5px}}
+</style></head><body>
+<section class="band top"><div class="in">
+<h1>Show me one report you make by hand every month</h1>
+<p class="lead">I build a small tool that makes it from your exports, for a fixed price agreed before any work starts. Here is an example: owner reporting for a property manager.</p>
+<div class="ba">
+<div><div class="cap">What came in <span>three exports, three ways of writing everything</span></div><div id="raw"></div></div>
+<div><div class="cap">What came out <span>the same report, every month</span></div><div class="sheet rep"><h3>Owner report, November 2026</h3><table id="rep"></table><p class="tie">All 21 lines in the exports are counted or listed below. Difference: $0.00</p></div></div>
+</div>
+<p class="made">Sample data. The properties, vendors and amounts are made up.</p>
+</div></section>
+<section class="band chk"><div class="in">
+<h2>It asks when something is unclear</h2>
+<p style="margin:12px 0 24px">The tool follows fixed rules and never fills a gap with a guess. In this month it found three things for a person to look at.</p>
+<div id="chk"></div>
+<a class="btn" href="owner-report.xlsx" download>Download the finished Excel report</a>
+</div></section>
+<section class="band pale"><div class="in">
+<h2>How it works</h2>
+<div class="how">
+<div><h3>You show me the report</h3><p>Send last month's finished report and a few sample rows from the files behind it. Change or remove names and account numbers first.</p></div>
+<div><h3>You get a fixed price</h3><p>I write down what the tool will do and what it will cost. If the job does not suit automation, I will say so.</p></div>
+<div><h3>You check it against your own</h3><p>I run a month you have already finished, so you can compare the two reports line by line before you rely on it.</p></div>
+</div></div></section>
+<section class="band"><div class="in two">
+<div><h2>Good fits</h2><ul><li>Owner statements and property summaries</li><li>Reports built from several Excel or CSV exports</li><li>Matching one list against another</li><li>The same clean-up steps on a client file every month</li></ul></div>
+<div><h2>Not a fit</h2><ul><li>Work that needs your judgement on tax or accounting</li><li>One-time data entry</li><li>Files that arrive only as poor scans or photos</li></ul></div>
+</div></section>
+<section class="band end2"><div class="in">
+<h2>Which report would you hand over first?</h2>
+<p>Reply to the email that brought you here with its name and the files you build it from. That is enough for me to tell you if it can be automated.</p>
+</div></section>
+<script>{
+const D={"rows": [["Alder Street", 185000, -34262, 150738, 160420], ["Birch Duplex", 256500, -36440, 220060, 239110], ["Cedar 4", 161000, -22190, 138810, 149800], ["Dogwood House", 224000, -79315, 144685, 198735], ["Elm Court 7", 153000, -29775, 123225, 146680]], "x": [["Birch Duplex", 25000, "Birch Duplex - B paid 1,145.00 of 1,395.00.", "Ask about the balance."], ["Cedar 4", 18000, "Fairway Plumbing invoice 2231 was entered twice.", "Counted once. Delete the second entry."], [null, 6418, "Home Supply 0417 on Nov 13 has no property.", "Tell me which property it belongs to."]], "n": 21, "raw": {"rent_export.csv": [["Unit", "Paid On", "Rent Due", "Received"], ["12 Alder St", "11/02/2026", "1850.00", "1850.00"], ["Birch Duplex - A", "11/01/2026", "1420.00", "1420.00"], ["Birch Duplex - B", "11/04/2026", "1395.00", "1145.00"], ["CEDAR 4", "11/03/2026", "1610.00", "1610.00"], ["Dogwood House", "11/01/2026", "2240.00", "2240.00"], ["elm court 7", "11/05/2026", "1530.00", "1530.00"]], "bills_list.csv": [["Date", "Vendor", "Invoice", "Property", "What for", "Amount"], ["3 Nov 2026", "Fairway Plumbing", "2217", "Alder Street", "plumber", "286.50"], ["5 Nov 2026", "GreenLine Lawn", "885", "Birch", "Lawn", "120.00"], ["9 Nov 2026", "Fairway Plumbing", "2231", "Cedar #4", "Plumbing", "180.00"], ["9 Nov 2026", "Fairway Plumbing", "2231", "Cedar 4", "plumbing", "180.00"], ["12 Nov 2026", "Northside Roofing", "410", "Dogwood", "roof repair", "640.00"], ["16 Nov 2026", "GreenLine Lawn", "902", "Dogwood", "lawn care", "95.00"], ["20 Nov 2026", "Ace Electric", "7718", "Elm Ct 7", "Electrical", "212.75"], ["24 Nov 2026", "Clearview Insurance", "NOV-26", "Birch", "insurance", "148.00"]], "card_export.csv": [["posted", "description", "memo", "amt"], ["2026-11-04", "HOME SUPPLY 0417", "alder st - paint", "-74.32"], ["2026-11-08", "CITY WATER", "birch", "-96.40"], ["2026-11-10", "CITY WATER", "dogwood", "-58.15"], ["2026-11-13", "HOME SUPPLY 0417", "", "-64.18"], ["2026-11-18", "LOCK & KEY CO", "elm ct 7 rekey", "-85.00"], ["2026-11-22", "HOME SUPPLY 0417", "cedar 4 smoke alarms", "-41.90"], ["2026-11-25", "HOME SUPPLY 0417", "refund alder st", "18.20"]]}},$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const m=(c,s)=>(c<0?'\u2212':s?'+':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2});
+const show={'rent_export.csv':['Rent export',[0,1,3],[3,4,6]],'bills_list.csv':['Bills list',[0,1,3,5],[3,4,5]],'card_export.csv':['Card export',[0,1,2,3],[1,2,4]]};
+$('raw').innerHTML=Object.entries(show).map(([f,[n,cs,rs]])=>{const r=D.raw[f],l=cs[cs.length-1];return`<div class="sheet raw"><b>${n}</b><table><tr>${cs.map(c=>`<th class="${c==l?'num':''}">${e(r[0][c])}</th>`).join('')}</tr>${rs.map(i=>`<tr>${cs.map(c=>`<td class="${c==l?'num':''}">${r[i][c]?e(r[i][c]):'<mark>(blank)</mark>'}</td>`).join('')}</tr>`).join('')}</table></div>`}).join('');
+const sum=i=>D.rows.reduce((a,r)=>a+r[i],0),row=(r,c='')=>`<tr class="${c}"><td>${e(r[0])}</td><td class="num">${m(r[1])}</td><td class="num">${m(r[2])}</td><td class="num">${m(r[3])}</td><td class="num o">${m(r[3]-r[4],1)}</td></tr>`;
+$('rep').innerHTML='<tr><th>Property</th><th class="num">Rent</th><th class="num">Costs</th><th class="num">Net</th><th class="num o">Since October</th></tr>'+D.rows.map(r=>row(r)).join('')+row(['Total',sum(1),sum(2),sum(3),sum(4)],'tot');
+$('chk').innerHTML=D.x.map(x=>`<article><b class="num" style="text-align:left">${m(x[1])}</b><div>${e(x[2])}</div><div>${e(x[3])}</div></article>`).join('');
+}</script></body></html>
