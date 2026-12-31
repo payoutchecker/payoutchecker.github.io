@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payout Checker demo</title>
+<meta name="robots" content="noindex"><meta name="description" content="See how Payout Checker matches Airbnb and Booking.com payouts to bank deposits, using a made-up month.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1715);--ink:light-dark(#14211f,#e9f1ee);--soft:light-dark(#50625e,#a5b8b3);--line:light-dark(#d5dfdc,#2a3d39);--pale:light-dark(#eff7dc,#1a2d28);--bad:light-dark(#b3341f,#ff8f7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,Arial,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px)}p{margin:0;max-width:66ch}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<style>
+.top{background:#00463c;color:#fff}.top .name{font-weight:600;margin-bottom:26px}
+.top h1{font-size:clamp(32px,5vw,52px);max-width:19ch}.top .lead{margin:16px 0 28px;color:#d8e8e3}
+.w{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 92px;gap:0 14px;align-items:center;padding:6px 0;border-top:1px solid #ffffff24;font-size:15px}
+.w .t{position:relative;height:20px}.w i{position:absolute;top:0;bottom:0;min-width:3px;background:#8fb8ad}
+.w.end{font-weight:600}.w.end i{background:#e6f5c8}.w.bad i{background:#ff6f59}.w.up i{background:#e6f5c8}
+.w b{text-align:right;font-weight:600}.zero{margin-top:18px;font-size:17px;color:#e6f5c8;font-weight:600}.made{margin-top:8px;font-size:14px;color:#bdd5ce}
+@media(max-width:640px){.w{grid-template-columns:minmax(0,1fr) auto;padding:8px 0}.w .t{grid-column:1/-1;grid-row:2;height:12px;margin-top:4px}}
+</style>
+<section class="band top"><div class="in">
+<div class="name">Payout Checker</div>
+<h1>Sales said $16,962. The bank got $11,787.</h1>
+<p class="lead">Payout Checker shows where every dollar in between went. This is one month for a small vacation rental manager taking bookings on Airbnb and Booking.com.</p>
+<div id="fall"></div>
+<p class="zero">Left unexplained: $0.00</p>
+<p class="made">Sample data. The client, properties, bookings and payouts are made up.</p>
+</div></section>
+<style>
+.todo{display:grid;gap:0;margin-top:24px}.todo article{display:grid;grid-template-columns:110px minmax(0,1.5fr) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.todo .num{font:700 22px/1.3 "Inter Tight",Inter,Arial,sans-serif}.todo .ask .num{color:var(--bad)}.todo small{display:block;color:var(--soft);font-size:14px}
+@media(max-width:720px){.todo article{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="in">
+<h2>Seven things to look at, instead of 33 bookings</h2>
+<p style="margin-top:12px">Everything else matched or is not due yet. The first three are money the client can ask for.</p>
+<div class="todo" id="todo"></div>
+</div></section>
+<style>
+.pale{background:var(--pale)}.dep{margin-top:22px;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 100px 130px;gap:14px;padding:12px 0;min-height:44px;cursor:pointer;list-style:none;align-items:center}
+summary::-webkit-details-marker{display:none}summary span:first-child::before{content:"+";display:inline-block;width:20px;font-weight:600}details[open] summary span:first-child::before{content:"\2212"}
+summary .num{text-align:right;font-weight:600}.st{text-align:right;font-size:15px}.flag{color:var(--bad);font-weight:600}
+.scroll{overflow-x:auto;padding:0 0 16px 20px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 14px 6px 0;white-space:nowrap}th{color:var(--soft);font-weight:600}td.num,th.num{text-align:right}
+@media(max-width:640px){summary{grid-template-columns:minmax(0,1fr) auto}summary span:nth-child(2){font-size:14px;color:var(--soft);padding-left:20px;grid-row:2}.st{grid-row:2;grid-column:2}}
+</style>
+<section class="band pale"><div class="in">
+<h2>Open any deposit to see what is inside</h2>
+<p style="margin-top:12px">Booking sites send one lump sum for several stays. Each one is split back into bookings, commission and fees.</p>
+<div class="dep" id="dep"></div>
+</div></section>
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:26px}.how h3{margin:0 0 6px;font-size:18px}.how p{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#00463c;color:#fff;font-weight:600;text-decoration:none;margin-top:28px}
+:root[data-theme=dark] .btn{background:#e6f5c8;color:#00352d}
+@media(max-width:800px){.how{grid-template-columns:1fr;gap:22px}}
+.end2{background:#00463c;color:#fff}.end2 p{margin-top:14px;color:#d8e8e3}
+</style>
+<section class="band"><div class="in">
+<h2>Three exports in, one Excel report back</h2>
+<div class="how">
+<div><h3>What you send</h3><p>The sales or booking report, the Airbnb and Booking.com payout reports, and the bank statement, all as CSV files. Remove guest names first; they are not needed.</p></div>
+<div><h3>What you get</h3><p>An Excel workbook with the summary above, a to-do list, and every deposit, booking and payout line behind it. Totals are live formulas, so you can check them.</p></div>
+<div><h3>How it decides</h3><p>Fixed rules, not guesses: same site, same amount, arrival within seven days. Small shortfalls are flagged. If a file does not add up, it stops and says so.</p></div>
+</div>
+<a class="btn" id="dl" href="sample-report.xlsx" download hidden>Download the sample Excel report</a>
+</div></section>
+<section class="band end2"><div class="in">
+<h2>Try it on one past month, free</h2>
+<p>Reply to the email that brought you here and say which booking sites your client uses. You will get the finished report back, and there is nothing to install.</p>
+<p style="font-size:14px">Payout Checker is independent and is not connected with Airbnb or Booking.com. It compares records; it does not give tax or accounting advice.</p>
+</div></section>
+<script>{
+const D={"bridge":[["Sales report total",1696200],["Not due yet, will be paid next month",-303900],["Payout missing",-53000],["Site charged the guest a different amount",-3600],["Last month's stays, paid this month",108400],["Commission",-222220],["Payment fees",-6595],["Refunds and guest claims",-21500],["Payouts still on the way to the bank",-54502],["Bank received less than was sent",-2500],["Deposits from last month's payouts",41873]],"bank":1178656,"todo":[["Ask for money","Airbnb","HMX2655AL","Mill Cottage",53000,"Guest stayed from Nov 5, but no payout line exists for this booking.","Ask Airbnb why it has not been paid."],["Ask for money","Booking.com","BK20261111","",2500,"$693.88 was sent; $668.88 reached the bank.","Ask the bank whether it took a fee."],["Ask for money","Booking.com","4296309762","Orchard Studio",738,"Commission was 18.0%, not the agreed 15.0%.","Dispute the extra $7.38 with Booking.com."],["Correct the books","Airbnb","HMX4762JQ","Cedar Cabin",3600,"Sales report says $501.00; Airbnb charged $465.00.","Check the booking and correct whichever is wrong."],["Record it","Airbnb","Bank 2026-11-02","",41873,"Deposit with no payout in this month's file.","Likely from last month. Check last month's payout report."],["Record it","Airbnb","HMX4419KP","Orchard Studio",12000,"Guest claim of $120.00 was taken out of payout G-AB111306.","Record it against this booking, not as a fee."],["Record it","Booking.com","4189339050","Cedar Cabin",9500,"Refund of $95.00 was taken out of payout BK20261118.","Record it against this booking, not as a fee."]],"outs":[{"id":"G-AB110101","ch":"Airbnb","d":"2026-11-01","n":62530,"b":62530,"bd":"2026-11-03","s":"Arrived","l":[["HMX4410KT","Mill Cottage","Reservation",74000,11470,0,62530]]},{"id":"G-AB110302","ch":"Airbnb","d":"2026-11-03","n":125651,"b":125651,"bd":"2026-11-05","s":"Arrived","l":[["HMX2392HQ","Cedar Cabin","Reservation",50100,7766,0,42334],["HMX6449AS","Mill Cottage","Reservation",74000,11470,0,62530],["HMX4419KP","Orchard Studio","Reservation",24600,3813,0,20787]]},{"id":"BK20261104","ch":"Booking.com","d":"2026-11-04","n":28758,"b":28758,"bd":"2026-11-05","s":"Arrived","l":[["4275518830","Orchard Studio","Reservation",34400,5160,482,28758]]},{"id":"G-AB110503","ch":"Airbnb","d":"2026-11-05","n":37349,"b":37349,"bd":"2026-11-09","s":"Arrived","l":[["HMX8425CT","Orchard Studio","Reservation",44200,6851,0,37349]]},{"id":"G-AB110904","ch":"Airbnb","d":"2026-11-09","n":62530,"b":62530,"bd":"2026-11-11","s":"Arrived","l":[["HMX4086HP","Mill Cottage","Reservation",74000,11470,0,62530]]},{"id":"BK20261111","ch":"Booking.com","d":"2026-11-11","n":69388,"b":66888,"bd":"2026-11-12","s":"Arrived short","l":[["4599987952","Harbour Loft","Reservation",83000,12450,1162,69388]]},{"id":"G-AB111205","ch":"Airbnb","d":"2026-11-12","n":70135,"b":70135,"bd":"2026-11-16","s":"Arrived","l":[["HMX4050BT","Harbour Loft","Reservation",83000,12865,0,70135]]},{"id":"G-AB111306","ch":"Airbnb","d":"2026-11-13","n":27292,"b":27292,"bd":"2026-11-16","s":"Arrived","l":[["HMX4762JQ","Cedar Cabin","Reservation",46500,7208,0,39292],["HMX4419KP","Orchard Studio","Adjustment",0,0,0,-12000]]},{"id":"G-AB111407","ch":"Airbnb","d":"2026-11-14","n":44785,"b":44785,"bd":"2026-11-16","s":"Arrived","l":[["HMX7287BS","Mill Cottage","Reservation",53000,8215,0,44785]]},{"id":"G-AB111508","ch":"Airbnb","d":"2026-11-15","n":20787,"b":20787,"bd":"2026-11-17","s":"Arrived","l":[["HMX4741KP","Orchard Studio","Reservation",24600,3813,0,20787]]},{"id":"G-AB111709","ch":"Airbnb","d":"2026-11-17","n":83655,"b":83655,"bd":"2026-11-19","s":"Arrived","l":[["HMX1686KS","Harbour Loft","Reservation",46000,7130,0,38870],["HMX5983AP","Mill Cottage","Reservation",53000,8215,0,44785]]},{"id":"BK20261118","ch":"Booking.com","d":"2026-11-18","n":133471,"b":133471,"bd":"2026-11-19","s":"Arrived","l":[["4189339050","Cedar Cabin","Reservation",64300,9645,900,53755],["4303905758","Harbour Loft","Reservation",83000,12450,1162,69388],["4296309762","Orchard Studio","Reservation",24600,4428,344,19828],["4189339050","Cedar Cabin","Refund",0,0,0,-9500]]},{"id":"G-AB111910","ch":"Airbnb","d":"2026-11-19","n":20787,"b":20787,"bd":"2026-11-23","s":"Arrived","l":[["HMX4220GT","Orchard Studio","Reservation",24600,3813,0,20787]]},{"id":"G-AB112311","ch":"Airbnb","d":"2026-11-23","n":20787,"b":20787,"bd":"2026-11-25","s":"Arrived","l":[["HMX2701BL","Orchard Studio","Reservation",24600,3813,0,20787]]},{"id":"G-AB112412","ch":"Airbnb","d":"2026-11-24","n":150410,"b":150410,"bd":"2026-11-27","s":"Arrived","l":[["HMX9656BL","Harbour Loft","Reservation",83000,12865,0,70135],["HMX3397DT","Mill Cottage","Reservation",95000,14725,0,80275]]},{"id":"BK20261125","ch":"Booking.com","d":"2026-11-25","n":151900,"b":151900,"bd":"2026-11-27","s":"Arrived","l":[["4215885643","Cedar Cabin","Reservation",35900,5385,503,30012],["4515015750","Cedar Cabin","Reservation",35900,5385,503,30012],["4746412435","Mill Cottage","Reservation",74000,11100,1036,61864],["4100585120","Cedar Cabin","Reservation",35900,5385,503,30012]]},{"id":"G-AB112713","ch":"Airbnb","d":"2026-11-27","n":29068,"b":29068,"bd":"2026-11-30","s":"Arrived","l":[["HMX7416ES","Orchard Studio","Reservation",34400,5332,0,29068]]},{"id":"G-AB113014","ch":"Airbnb","d":"2026-11-30","n":54502,"b":null,"bd":null,"s":"On the way","l":[["HMX4200JP","Harbour Loft","Reservation",64500,9998,0,54502]]}]},$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const m=c=>(c<0?'\u2212':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dt=s=>{const[y,a,d]=s.split('-');return new Date(y,a-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const max=D.bridge[0][1],bad=['Payout missing','Site charged the guest a different amount','Bank received less than was sent'];let run=0;
+const bar=(n,a,b,v,c)=>`<div class="w ${c}"><span>${e(n)}</span><div class="t"><i style="left:${Math.min(a,b)/max*100}%;width:${Math.abs(b-a)/max*100}%"></i></div><b class="num">${m(v)}</b></div>`;
+$('fall').innerHTML=D.bridge.map(([n,v],i)=>{const a=run;run+=v;return bar(n,a,run,v,i?(bad.includes(n)?'bad':v>0?'up':''):'end')}).join('')+bar('Bank deposits from booking sites',0,D.bank,D.bank,'end');
+$('todo').innerHTML=D.todo.map(t=>`<article class="${t[0]=='Ask for money'?'ask':''}"><div class="num">${m(t[4])}</div><div>${e(t[5])}<small>${e([t[1],t[3],/^Bank/.test(t[2])?dt(t[2].slice(5))+' deposit':t[2]].filter(Boolean).join(', '))}</small></div><div>${e(t[6])}</div></article>`).join('');
+$('dep').innerHTML=D.outs.map(o=>`<details ${o.s=='Arrived short'?'open':''}><summary><span>${e(o.ch)}, sent ${dt(o.d)}</span><span>${o.bd?'In bank '+dt(o.bd):'Not in bank yet'}</span><span class="num">${m(o.b??o.n)}</span><span class="st ${o.s=='Arrived short'?'flag':''}">${o.s=='Arrived short'?m(o.n-o.b)+' short':e(o.s)}</span></summary><div class="scroll"><table><tr><th>Booking</th><th>Property</th><th>Line</th><th class="num">Guest paid</th><th class="num">Commission</th><th class="num">Payment fee</th><th class="num">Net</th></tr>${o.l.map(l=>`<tr><td>${e(l[0])}</td><td>${e(l[1])}</td><td>${l[2]=='Adjustment'?'Guest claim':e(l[2])}</td>${[l[3],-l[4],-l[5],l[6]].map(x=>`<td class="num">${x?m(x):'\u2013'}</td>`).join('')}</tr>`).join('')}</table></div></details>`).join('');
+if(!window.claude)$('dl').hidden=false;
+}</script></body></html>
