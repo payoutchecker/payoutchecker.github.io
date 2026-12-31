@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Check a product page against India's label rules | LabelReady India</title>
+<meta name="description" content="Paste a product page from your online store and see which details required by India's packaging rules a shopper can and can't see. Free, and nothing leaves your browser.">
+<style>
+:root{--ground:#dfe7f1;--ink:#10192b;--soft:#4b5872;--line:#10192b;--paper:#fff;--blue:#1d3fbb;--ok:#0b6b3a;--part:#8a5200;--no:#b3201b;--hair:#c3cddb;
+--cond:"Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--body)}
+.w{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;font:700 18px var(--cond)}
+h1{font:700 clamp(34px,6.4vw,58px)/1.04 var(--cond);letter-spacing:-.01em;margin:28px 0 14px;max-width:15em;text-wrap:balance}
+h2{font:700 26px/1.2 var(--cond);margin:0 0 10px}
+p{margin:0 0 14px;max-width:62ch}.soft{color:var(--soft)}
+ol{padding-left:1.3em;margin:0 0 18px;max-width:62ch}li{margin:4px 0}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.sec{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:11px 20px}.sec:hover{background:#eef2f8}kbd{font:700 15px var(--cond);background:#fff;border:1px solid var(--ink);border-radius:3px;padding:1px 6px}textarea{width:100%;font:16px/1.5 var(--body);padding:13px 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);resize:vertical}label.h{display:block;font:700 18px var(--cond);margin:0 0 6px}.ev{grid-column:1/-1;font-size:15px;margin:0;overflow-wrap:anywhere}
+input[type=text],input[type=email]{flex:1;min-width:0;font:inherit;padding:13px 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+button{font:700 18px var(--cond);padding:13px 22px;border:0;border-radius:4px;background:var(--blue);color:#fff;cursor:pointer;white-space:nowrap}
+button:hover{background:#142d8a}button:disabled{background:#5f6d8c;cursor:default}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.msg{min-height:28px}.err{color:var(--no);font-weight:600}
+.label{background:var(--paper);border:3px solid var(--line);border-radius:6px;margin:22px 0}
+.lh{padding:18px 20px;border-bottom:3px solid var(--line)}.lh h2{margin:0;overflow-wrap:anywhere}.lh p{margin:4px 0 0}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row b{font:700 20px/1.25 var(--cond)}.row small{grid-column:1/-1;font-size:15px;color:var(--soft);max-width:62ch}
+.st{font:700 18px/1.4 var(--cond);text-align:right}.ok{color:var(--ok)}.part{color:var(--part)}.no{color:var(--no)}.na{color:var(--soft)}
+section{margin:44px 0}.fix{background:var(--ink);color:#fff;border-radius:6px;padding:26px 24px}.fix .soft{color:#c7d1e4}.fix input{border-color:#fff}
+.fix form{display:grid;gap:12px;max-width:520px}.fix button{justify-self:start;background:#fff;color:var(--ink)}.fix button:hover{background:#dfe7f1}
+.fix label{display:flex;gap:10px;font-size:15px;align-items:flex-start}.fix input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;flex:none}.fix .err{color:#ffb4ae}
+footer{border-top:1px solid #9fadc2;padding:22px 0 40px;font-size:15px;color:var(--soft)}a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:560px){.row{padding:14px 16px}.lh{padding:16px}.row{grid-template-columns:1fr}.st{text-align:left}}
+.cta{display:inline-block;font:700 18px var(--cond);background:#fff;color:var(--ink);padding:13px 22px;border-radius:4px;text-decoration:none}.cta:hover{background:#dfe7f1}.fix p:last-child{margin:0;overflow-wrap:anywhere}
+</style></head><body><div class="w">
+<header>LabelReady India</header>
+<main>
+<h1>Does your product page show what the law asks for?</h1>
+<p>India's packaging rules apply to online listings too. Paste one of your product pages here to see which details are there, which are missing, and the text to add.</p>
+<section style="margin:28px 0"><ol><li>Open a product on your own store.</li><li>Select the whole page and copy it. On a computer, press <kbd>Ctrl A</kbd> then <kbd>Ctrl C</kbd>.</li><li>Paste it in the box below.</li></ol>
+<label class="h" for="s">Your product page</label>
+<textarea id="s" rows="6" spellcheck="false" placeholder="Paste the page here"></textarea>
+<div class="btns"><button id="b">Check this page</button><button class="sec" id="x">Try an example</button></div>
+<p class="soft">Free, with no sign-in. The check runs in your browser, so what you paste is not sent to anyone.</p>
+<div class="msg" id="m" role="status" aria-live="polite"></div></section>
+<div id="r" hidden>
+ <div class="label"><div class="lh"><h2 id="t" tabindex="-1"></h2><p class="soft" id="n"></p></div><div id="rows"></div></div>
+ <section id="add"><h2>Text to add to this product</h2><p>Replace the parts in [brackets] with what is printed on your pack, delete any line that doesn't apply, and paste it into the product description.</p>
+ <textarea id="o" rows="7" aria-label="Text to add to this product"></textarea><div class="btns"><button id="c">Copy this text</button></div><div class="msg" id="cm" role="status" aria-live="polite"></div></section>
+ <section class="fix"><h2>Have many products to fix?</h2>
+ <p class="soft">We're planning an app that takes your shared details once and shows them on every product. Tell us your store address and we'll write when it's ready to try. If too few stores ask, we won't build it.</p>
+ <p><a class="cta" href="mailto:sahoobaren87@gmail.com?subject=Tell%20me%20when%20the%20LabelReady%20app%20is%20ready&amp;body=My%20store%20address%3A%20%0ANumber%20of%20products%3A%20%0A">Tell me when the app is ready</a></p>
+ <p class="soft">This opens an email to sahoobaren87@gmail.com. We'll use your address only to write about this app.</p></section>
+</div>
+<section><h2>What this check can't see</h2>
+<p>It reads the words you paste. Details that appear only in a photo of the pack, or in a section you haven't opened, will show as “not seen”. Open those sections before copying the page.</p>
+<p>Some goods have different rules. Medicines, fast food and packs of 10 g or 10 ml or less are outside these packaging rules, and goods that spoil also need a best-before date. This is a reading aid, not legal advice.</p></section>
+</main>
+<footer><p>Based on Rule 6 of the Legal Metrology (Packaged Commodities) Rules, 2011, and the <a href="https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/whatsnews/FAQs_on_Packaged_Commodities,_Rules_2011_whatsnews.pdf" rel="noopener noreferrer">Department of Consumer Affairs' FAQ</a>. Not connected with the government or any store platform.</p></footer></div>
+<script>
+const $=i=>document.getElementById(i);
+const F=[
+["maker","Maker, packer or importer","Name and full address. We look for the name with a PIN code near it.","Manufactured by: [company name, full address, PIN code]"],
+["quantity","Net quantity","Weight, volume, length or number of items, written as a detail and not only in the title.","Net quantity: [for example 250 g, or 1 piece]"],
+["mrp","MRP, inclusive of all taxes","The price named as MRP, with the tax wording.","MRP: \u20b9[amount] (inclusive of all taxes)"],
+["care","Customer care contact","A phone number and an email for complaints. The rules also ask for a name and address, which this check doesn't look for.","Customer care: [name or office, address, phone, email]"],
+["origin","Country of origin","The rules ask for this on imported goods. If yours are made in India, you can ignore this line.","Country of origin: [country, needed for imported goods]"]];
+const BY=/\b(?:manufactured|mfd\.?|mfg\.?|marketed|mktd\.?|packed|imported|made)(?:\s*(?:,|&|and|\/)\s*(?:manufactured|marketed|packed|imported|distributed))*\s*(?:in \w+ )?by\b|\b(?:manufacturer|importer|packer|marketer)(?:'s)?(?:\s*(?:\/|&|and|,)\s*(?:manufacturer|importer|packer|marketer))*(?:\s+(?:name|address|details|info\w*|and|&))*\s*[:\-\u2013]|\b(?:manufacturer|importer|packer) (?:details|name|address)\b/gi,
+PIN=/(?<![\d\u20b9.,])[1-9]\d{2}\s?\d{3}(?![\d,.]\d|\d)/,
+ORIGIN=/\bcountry\s+of\s+(?:origin|manufacture)\b.{0,40}|\b(?:made|manufactured|assembled|produced)\s+in\s+(?:the\s+)?(?!by)[a-z]+(?: [a-z]+)?|\bproduct of [a-z]+/gi,
+COUNTRY=/\b(?:india|bharat|china|prc|vietnam|bangladesh|taiwan|korea|japan|thailand|indonesia|malaysia|nepal|sri lanka|usa|u\.s\.a|united states|uk|united kingdom|germany|france|italy|spain|turkey|uae|singapore|hong kong|australia|switzerland|netherlands|poland|portugal)\b/i,
+NETQ=/\bnet\s*(?:qty|quantity|quantities|wt|weight|content|contents|vol|volume)\b\.?.{0,40}/gi,
+QTY=/\b\d+(?:\.\d+)?\s*(?:kgs?|gms?|grams?|g|mg|ml|l|ltrs?|lit(?:re|er)s?|cm|m|met(?:re|er)s?|pcs?|pieces?|units?|nos?|n|u|pairs?|pack|count|capsules?|tablets?|tea ?bags?|sachets?|sheets?)\b|\bpack of \d+\b|\bset of \d+\b/i,
+MRP=/\bM\.?\s?R\.?\s?P\.?(?![A-Za-z])|\bmaximum retail price\b/i,
+TAX=/\binc(?:lusive|l\.?|luding|ludes)?\s*\.?\s*(?:of\s+)?(?:all\s+)?tax(?:es)?\b|\btax(?:es)? included\b/i,
+EMAIL=/\b[\w.+-]+@[\w-]+\.[\w.-]*[a-z]\b/i,
+PHONE=/(?<![\d.])(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)|\b1800[\s-]?\d{2,4}[\s-]?\d{3,5}\b|(?<!\d)0\d{2,4}[\s-]\d{6,8}(?!\d)|\+91[\s-]?\d{2,4}[\s-]?\d{6,8}(?!\d)/;
+const sq=s=>s.replace(/\s+/g," ").trim();
+/* Pasted HTML is only ever read as text; it is parsed in an inert document and never shown. */
+function fromHtml(h){const d=new DOMParser().parseFromString(h.slice(0,4e6).replace(/</g," <"),"text/html");d.querySelectorAll("script,style,noscript,svg,template,select").forEach(e=>e.remove());
+ const links=[...d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]')].map(a=>{let v=a.getAttribute("href").replace(/^(mailto|tel):/i,"").split("?")[0];try{v=decodeURIComponent(v)}catch(_){}return v}).join(" ");
+ const whole=sq(d.body.textContent)+" "+links,h1=[...d.querySelectorAll("h1")].find(e=>sq(e.textContent));let main=whole,title="";
+ if(h1){title=sq(h1.textContent);const r=d.createRange();r.setStartBefore(h1);r.setEndAfter(d.body.lastChild);main=sq(r.toString())}return{main,whole,title}}
+function fromText(t){const s=sq(t.slice(0,1e6));return{main:s,whole:s,title:""}}
+function clip(t,a,b){b=Math.min(b,a+130);let s=t.slice(a,b);if(b<t.length&&/\w/.test(t[b])&&/\w$/.test(s))s=s.replace(/\s*\S+$/,"")||s;return s.replace(/^[\s|,;(]+|[\s|,;(]+$/g,"")}
+function check({main,whole,title}){const o={};
+ let best=["missing",""];for(const m of main.matchAll(BY)){const e=m.index+m[0].length,near=main.slice(e,e+260);if(PIN.test(near)){best=["found",clip(main,m.index,e+110)];break}if(best[0]=="missing"&&/^\s*[:\-\u2013]?\s*[A-Z0-9]/.test(near))best=["partly","No address seen: "+clip(main,m.index,e+60)]}o.maker=best;
+ best=["missing",""];for(const m of main.matchAll(NETQ))if(/\d/.test(m[0])){best=["found",clip(main,m.index,m.index+m[0].length)];break}if(best[0]=="missing"&&QTY.test(title))best=["partly","Only in the title: "+title.slice(0,90)];o.quantity=best;
+ const p=MRP.exec(main),t=TAX.exec(main);o.mrp=p&&t?["found",clip(main,p.index,p.index+45)]:p?["partly","MRP is there, but not the words \u201cinclusive of all taxes\u201d"]:t?["partly","It says taxes are included, but the price isn't called MRP"]:["missing",""];
+ const e=EMAIL.exec(whole),f=PHONE.exec(whole);o.care=e&&f?["found",e[0]+", "+f[0]]:e?["partly","Only an email: "+e[0]]:f?["partly","Only a phone number: "+f[0]]:["missing",""];
+ best=["missing",""];for(const m of main.matchAll(ORIGIN))if(COUNTRY.test(m[0])){best=["found",clip(main,m.index,m.index+m[0].length)];break}o.origin=best;return o}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function show(d,o){const need=F.filter(f=>f[0]!="origin"),ok=need.filter(f=>o[f[0]][0]=="found").length;
+ $("t").textContent=d.title.slice(0,120)||"Your product page";$("n").textContent=ok==4?"All four main details were seen.":`${ok} of the 4 main details seen in full.`;
+ $("rows").replaceChildren(...F.map(([k,a,h])=>{const r=el("div","row"),[s,ev]=o[k],c={found:"ok",partly:"part",missing:k=="origin"?"na":"no"}[s];r.append(el("b","",a),el("span","st "+c,{found:"Seen",partly:"Partly there",missing:"Not seen"}[s]));if(ev)r.append(el("p","ev "+c,ev));r.append(el("small","",h));return r}));
+ const miss=F.filter(f=>o[f[0]][0]!="found");$("add").hidden=!miss.length;$("o").value=miss.map(f=>f[3]).join("\n");$("cm").textContent="";$("r").hidden=false;$("t").focus()}
+let pasted=null;
+function go(d){if(d.whole.length<40){$("r").hidden=true;$("m").className="msg err";$("m").textContent="That looks too short to be a product page. Copy the whole page and paste it again.";return}$("m").className="msg";$("m").textContent="";show(d,check(d))}
+$("s").addEventListener("paste",e=>{const c=e.clipboardData,h=c&&c.getData("text/html"),t=c&&c.getData("text/plain");if(!t)return;e.preventDefault();$("s").value=t.slice(0,1e6);pasted=h?{t:$("s").value,h}:null;run()});
+/* If the text was edited after pasting, use what is in the box. */
+function run(){const v=$("s").value;go(pasted&&pasted.t==v?fromHtml(pasted.h):fromText(v))}
+$("b").onclick=run;
+$("x").onclick=()=>{const h="<h1>Masala Chai 100 g</h1><p>MRP \u20b9180 (inclusive of all taxes)</p><p>A strong blend of Assam tea, ginger and cardamom.</p><p>Packed by Sample Hill Foods</p><p>Write to us at care@example.com</p>";$("s").value=sq(h.replace(/<[^>]+>/g," "));pasted={t:$("s").value,h};run()};
+$("c").onclick=async()=>{try{await navigator.clipboard.writeText($("o").value);$("cm").textContent="Copied."}catch(_){$("o").select();$("cm").textContent="Press Ctrl C to copy the selected text."}};
+</script></body></html>
